@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Driver Console">
+<meta name="theme-color" content="#111216">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<title>Driver Console</title>
+<style>
+:root{--a:#ff8c00;--bg:#111216;--card:#21232d;--line:#373a45;--muted:#9ca3af;--green:#10b981;--red:#ef4444}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.4 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 100px)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:44px}
+.pri{background:var(--a);border-color:var(--a);color:#000;font-weight:700}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+.head img{width:46px;height:46px;border-radius:12px;flex:none}
+.small{font-size:12px;color:var(--muted)}.acc{color:var(--a);font-weight:700}
+h1{font-size:20px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.badge{display:inline-block;flex:none;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:#3b2a16;color:var(--a)}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.acts button{font-size:12px;padding:6px 2px}
+.day{margin:18px 0 0;color:var(--a);font-weight:700;font-size:13px;text-transform:uppercase}
+.fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);border-radius:18px;padding:14px 20px;box-shadow:0 4px 14px #0009}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 4px;font-weight:700}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px}
+input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--a)}
+.top{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}.top button{flex:none}.top h1{flex:1}
+.on{border-color:var(--a);background:#3b2a16}
+#popup{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px;text-align:center}
+#popup[hidden]{display:none}
+#toast{position:fixed;left:16px;right:16px;bottom:90px;background:#fff;color:#000;border-radius:10px;padding:10px;text-align:center;z-index:10}
+#toast:empty{display:none}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="popup" hidden></div>
+<div id="toast"></div>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
