@@ -126,8 +126,10 @@ function home() {
     <div class="row" style="margin-top:12px"><button data-act="up" class="${showDone ? '' : 'on'}"><b>${up.length}</b> UPCOMING</button><button data-act="completed" class="${showDone ? 'on' : ''}"><b>${done.length}</b> COMPLETED</button></div>
     ${cards || '<p class="small">No bookings here yet.</p>'}
     ${up.length ? '<div class="row"><button data-act="all">SMS all upcoming bookings to a driver</button></div>' : ''}
+    ${CREDIT}
     <button class="pri fab" data-act="new">＋ New Pickup</button>`;
 }
+const CREDIT = '<p class="small" style="text-align:center;margin:26px 0 8px">Developed by <span class="acc">GuriB</span></p>';
 const bar = (title, save) => `<div class="top row"><button data-act="home">‹ Back</button><h1>${title}</h1>${save ? '<button class="pri" data-act="save">Save</button>' : ''}</div>`;
 const field = (id, label, value, type = 'text') => `<label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(value)}">`;
 
@@ -183,7 +185,7 @@ function settings() {
     <div class="row" style="margin-top:12px"><button class="pri" data-act="test">Test my reminder</button></div>
     <label>THEMES</label>${THEMES.map((t, i) => `<div class="row"><button data-act="theme" data-v="${i}" class="${cfg.theme === i ? 'on' : ''}" style="margin-bottom:6px;color:${t[1]}">● ${t[0]}</button></div>`).join('')}
     <label>BACKUP</label><div class="row"><button data-act="backup">Save backup</button><button data-act="restore">Restore backup</button></div>
-    <input type="file" id="file" accept=".json,application/json" hidden>`;
+    <input type="file" id="file" accept=".json,application/json" hidden>${CREDIT}`;
 }
 function render() {
   document.documentElement.style.setProperty('--a', (THEMES[cfg.theme] || THEMES[0])[1]);
